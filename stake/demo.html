@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slate Edge — DESIGN.md demo</title>
+<style>
+@font-face { font-family:'Inter'; font-weight:100 900; font-display:swap; src:url('fonts/Inter-latin.woff2') format('woff2'); }
+@font-face { font-family:'JetBrains Mono'; font-weight:100 900; font-display:swap; src:url('fonts/JetBrainsMono-latin.woff2') format('woff2'); }
+
+:root {
+  --primary:#1475e1; --primary-hover:#096ad0; --primary-strong:#005dbc; --primary-ink:#fff;
+  --secondary:#3e586c; --secondary-hover:#47657a; --secondary-ink:#fff; --brand-ink:#5baeff;
+  --surface-lowest:#0e202d; --surface:#172b39; --surface-raised:#213545; --surface-placeholder:#2d4452;
+  --fg:#ecf3f9; --fg-subtle:#a1bfd6; --fg-icon:#82a5bf; --fg-decorative:#3e586c;
+  --positive:#2de01c; --positive-bg:#118505; --positive-ink:#fff;
+  --critical:#ff7984; --critical-bg:#ca0d3d; --critical-ink:#fff;
+  --caution:#f7a910; --caution-ink:#000;
+  --grad-1:#5af9e4; --grad-2:#1475e1; --scrim:#071d2a;
+  --r-sm:4px; --r-md:8px; --r-lg:16px; --r-full:999px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.12);
+  --shadow-md:0 4px 6px -1px rgba(7,24,36,.2),0 2px 4px -1px rgba(0,0,0,.12);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.2),0 4px 6px -2px rgba(0,0,0,.1);
+  --shadow-btn:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-sm);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--surface); color:var(--fg); font-family:'Inter',system-ui,sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1280px; margin:0 auto; padding:0 24px 64px; }
+
+/* ── Header ─────────────────────────────────────────────── */
+header { height:60px; background:var(--surface-lowest); box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; margin-bottom:32px; }
+.header-in { max-width:1280px; margin:0 auto; padding:0 24px; width:100%;
+  display:flex; align-items:center; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:-.01em; }
+.logo { width:32px; height:32px; border-radius:var(--r-md); background:linear-gradient(135deg,var(--grad-1),var(--grad-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22); }
+nav { display:flex; gap:4px; margin-left:12px; }
+.pill { height:36px; display:inline-flex; align-items:center; padding:0 14px; border-radius:var(--r-md);
+  font-size:13px; font-weight:600; color:var(--fg-subtle); }
+.pill.active { background:var(--surface-raised); color:var(--fg); }
+.spacer { flex:1; }
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn { height:44px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:0 20px; border:0; border-radius:var(--r-md); font-family:inherit; font-size:14px;
+  font-weight:600; cursor:pointer; }
+.btn-primary { background:var(--primary); color:var(--primary-ink); box-shadow:var(--shadow-btn); }
+.btn-primary:hover { background:var(--primary-hover); }
+.btn-secondary { background:var(--secondary); color:var(--secondary-ink); box-shadow:var(--shadow-btn); }
+.btn-secondary:hover { background:var(--secondary-hover); }
+.btn-ghost { height:36px; background:var(--surface-raised); color:var(--fg-subtle); font-size:13px; padding:0 12px; }
+.btn-danger { background:var(--critical-bg); color:var(--critical-ink); }
+
+/* ── Sections ───────────────────────────────────────────── */
+h2 { font-size:20px; line-height:28px; font-weight:700; margin:48px 0 16px; }
+h3 { font-size:16px; font-weight:700; margin:0 0 12px; }
+p.lede { color:var(--fg-subtle); margin:0 0 8px; max-width:70ch; }
+.eyebrow { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--fg-subtle); }
+
+/* ── Swatches ───────────────────────────────────────────── */
+.grid { display:grid; gap:12px; }
+.sw-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+.sw { border-radius:var(--r-md); overflow:hidden; background:var(--surface-raised); }
+.sw .chip { height:64px; }
+.sw .meta { padding:8px 10px; }
+.sw .name { font-size:12px; font-weight:600; }
+.sw .hex { font-family:var(--mono); font-size:11px; color:var(--fg-subtle); }
+
+/* ── Type ramp ──────────────────────────────────────────── */
+.type-row { display:flex; align-items:baseline; gap:16px; padding:10px 0; border-bottom:1px solid var(--fg-decorative); }
+.type-row .tag { font-family:var(--mono); font-size:11px; color:var(--fg-subtle); width:120px; flex-shrink:0; }
+.d-lg { font-size:36px; line-height:48px; font-weight:600; letter-spacing:-.01em; }
+.d-md { font-size:28px; line-height:36px; font-weight:600; letter-spacing:-.01em; }
+.h-xl { font-size:24px; line-height:36px; font-weight:700; }
+.h-lg { font-size:20px; line-height:28px; font-weight:700; }
+.h-md { font-size:18px; line-height:28px; font-weight:700; }
+.h-sm { font-size:16px; line-height:24px; font-weight:700; }
+.b-md { font-size:16px; line-height:24px; }
+.b-sm { font-size:14px; line-height:20px; }
+.b-xs { font-size:12px; line-height:16px; }
+.lbl { font-size:14px; line-height:20px; font-weight:600; }
+.tech { font-family:var(--mono); font-size:14px; line-height:20px; }
+
+/* ── Cards / components ─────────────────────────────────── */
+.cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; align-items:start; }
+.card { background:var(--surface-raised); border-radius:var(--r-md); padding:16px; }
+.card-hover { background:var(--surface-placeholder); }
+.card p { margin:0; color:var(--fg-subtle); font-size:14px; }
+.media { background:var(--surface-placeholder); border-radius:var(--r-md); box-shadow:var(--shadow-md);
+  aspect-ratio:3/4; display:flex; align-items:flex-end; padding:16px; position:relative; overflow:hidden; }
+.media .scrim { position:absolute; inset:0; background:color-mix(in srgb,var(--scrim) 80%,transparent); }
+.media .cta { position:relative; }
+.field { display:flex; flex-direction:column; gap:6px; }
+label { font-size:14px; font-weight:600; color:var(--fg-subtle); }
+input { height:40px; padding:0 12px; border-radius:var(--r-md); border:1px solid var(--fg-decorative);
+  background:var(--surface-lowest); color:var(--fg); font-family:inherit; font-size:14px; outline:none; }
+input:focus { border-color:var(--fg); }
+input::placeholder { color:#566671; }
+.tabs { display:flex; gap:6px; }
+.tab { height:36px; display:inline-flex; align-items:center; padding:0 12px; border-radius:var(--r-md);
+  font-size:13px; font-weight:600; background:var(--surface); color:var(--fg-subtle); }
+.tab.active { background:var(--surface-raised); color:var(--fg); }
+.badge { display:inline-flex; align-items:center; padding:2px 8px; border-radius:var(--r-sm);
+  font-size:12px; font-weight:600; }
+.badge-brand { background:var(--primary); color:var(--primary-ink); border-radius:var(--r-full); padding:2px 10px; }
+.badge-neutral { background:var(--secondary); color:var(--secondary-ink); }
+.badge-positive { background:var(--positive-bg); color:var(--positive-ink); }
+.badge-critical { background:var(--critical-bg); color:var(--critical-ink); }
+.badge-caution { background:var(--caution); color:var(--caution-ink); }
+.promo { background:var(--grad-1); color:#000; border-radius:var(--r-full); padding:2px 10px;
+  font-size:12px; font-weight:600; }
+.promo-strong { background:var(--grad-2); color:var(--primary-ink); border-radius:var(--r-full); padding:2px 10px;
+  font-size:12px; font-weight:600; }
+.side-list { background:var(--surface-lowest); border-radius:var(--r-md); padding:6px; display:grid; gap:2px; }
+.side-item { height:48px; display:flex; align-items:center; padding:12px 16px; border-radius:var(--r-md);
+  font-size:14px; font-weight:600; color:var(--fg-subtle); }
+.side-item.active { background:var(--surface-raised); color:var(--fg); }
+.values { display:grid; gap:8px; font-family:var(--mono); font-size:14px; }
+.values .pos { color:var(--positive); }
+.values .neg { color:var(--critical); }
+.divider { height:1px; background:var(--fg-decorative); margin:16px 0; }
+.note { font-size:13px; color:var(--fg-subtle); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <div class="brand"><div class="logo"></div>Slate Edge</div>
+    <nav><span class="pill active">Notes</span><span class="pill">Files</span><span class="pill">History</span></nav>
+    <div class="spacer"></div>
+    <button class="btn btn-secondary">Sign In</button>
+    <button class="btn btn-primary">Register</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="eyebrow">Design tokens · measured from stake.com</p>
+  <h2 style="margin-top:8px">Slate Edge</h2>
+  <p class="lede">Bốn bậc navy làm cấu trúc, một xanh điện duy nhất cho hành động, lime cho giá trị,
+    strawberry cho lỗi. Độ sâu = độ sáng của surface, không dùng border để tạo card.</p>
+
+  <h2>Surfaces</h2>
+  <div class="grid sw-grid">
+    <div class="sw"><div class="chip" style="background:var(--surface-lowest)"></div><div class="meta"><div class="name">surface-lowest</div><div class="hex">#0e202d</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--surface)"></div><div class="meta"><div class="name">surface</div><div class="hex">#172b39</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--surface-raised)"></div><div class="meta"><div class="name">surface-raised</div><div class="hex">#213545</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--surface-placeholder)"></div><div class="meta"><div class="name">placeholder</div><div class="hex">#2d4452</div></div></div>
+  </div>
+
+  <h2>Text &amp; action</h2>
+  <div class="grid sw-grid">
+    <div class="sw"><div class="chip" style="background:var(--fg)"></div><div class="meta"><div class="name">fg</div><div class="hex">#ecf3f9</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--fg-subtle)"></div><div class="meta"><div class="name">fg-subtle</div><div class="hex">#a1bfd6</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--fg-icon)"></div><div class="meta"><div class="name">fg-icon</div><div class="hex">#82a5bf</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--fg-decorative)"></div><div class="meta"><div class="name">fg-decorative</div><div class="hex">#3e586c</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--primary)"></div><div class="meta"><div class="name">primary</div><div class="hex">#1475e1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--brand-ink)"></div><div class="meta"><div class="name">brand-ink</div><div class="hex">#5baeff</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--secondary)"></div><div class="meta"><div class="name">secondary</div><div class="hex">#3e586c</div></div></div>
+  </div>
+
+  <h2>Semantics</h2>
+  <div class="grid sw-grid">
+    <div class="sw"><div class="chip" style="background:var(--positive)"></div><div class="meta"><div class="name">positive</div><div class="hex">#2de01c</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--positive-bg)"></div><div class="meta"><div class="name">positive-bg</div><div class="hex">#118505</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--critical)"></div><div class="meta"><div class="name">critical</div><div class="hex">#ff7984</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--critical-bg)"></div><div class="meta"><div class="name">critical-bg</div><div class="hex">#ca0d3d</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--caution)"></div><div class="meta"><div class="name">caution</div><div class="hex">#f7a910</div></div></div>
+    <div class="sw"><div class="chip" style="background:linear-gradient(90deg,var(--grad-1),var(--grad-2))"></div><div class="meta"><div class="name">promo gradient</div><div class="hex">#5af9e4 → #1475e1</div></div></div>
+  </div>
+
+  <h2>Typography</h2>
+  <div>
+    <div class="type-row"><span class="tag">display-lg</span><span class="d-lg">Notes that read like a terminal</span></div>
+    <div class="type-row"><span class="tag">display-md</span><span class="d-md">Notes that read like a terminal</span></div>
+    <div class="type-row"><span class="tag">heading-xl</span><span class="h-xl">Section title</span></div>
+    <div class="type-row"><span class="tag">heading-lg</span><span class="h-lg">Card title</span></div>
+    <div class="type-row"><span class="tag">heading-md</span><span class="h-md">Sub card title</span></div>
+    <div class="type-row"><span class="tag">heading-sm</span><span class="h-sm">Small heading</span></div>
+    <div class="type-row"><span class="tag">body-md</span><span class="b-md">Body copy sits on fg-subtle at 7.6:1 on the canvas.</span></div>
+    <div class="type-row"><span class="tag">body-sm</span><span class="b-sm">Dense row metadata, 14px.</span></div>
+    <div class="type-row"><span class="tag">body-xs</span><span class="b-xs">Caption and timestamps, 12px.</span></div>
+    <div class="type-row"><span class="tag">label</span><span class="lbl">Button / nav label</span></div>
+    <div class="type-row"><span class="tag">technical</span><span class="tech">14:32:07 · 1,284 records · 4.2 MB</span></div>
+  </div>
+
+  <h2>Components</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Buttons</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="btn btn-primary">Register</button>
+        <button class="btn btn-secondary">Sign In</button>
+        <button class="btn btn-ghost">Filter</button>
+        <button class="btn btn-danger">Delete</button>
+      </div>
+      <p style="margin-top:12px">Một fill xanh mỗi màn hình. Nút neutral là bậc xám, không phải accent thứ hai.</p>
+    </div>
+    <div class="card">
+      <h3>Input &amp; tabs</h3>
+      <div class="field"><label>Note ID</label><input placeholder="slate-demo" value=""></div>
+      <div class="tabs" style="margin-top:12px"><span class="tab active">All</span><span class="tab">Files</span><span class="tab">Locked</span></div>
+    </div>
+    <div class="card">
+      <h3>Badges</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="badge badge-brand">New</span>
+        <span class="badge badge-neutral">Draft</span>
+        <span class="badge badge-positive">Saved</span>
+        <span class="badge badge-critical">Error</span>
+        <span class="badge badge-caution">Caution</span>
+        <span class="promo">Promo</span>
+        <span class="promo-strong">Promo deep</span>
+      </div>
+      <p style="margin-top:12px">Amber luôn dùng ink đen. Gradient chỉ một lần mỗi màn hình.</p>
+    </div>
+    <div class="card">
+      <h3>Sidebar rail</h3>
+      <div class="side-list">
+        <div class="side-item active">Today</div>
+        <div class="side-item">This week</div>
+        <div class="side-item">Archive</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Values</h3>
+      <div class="values">
+        <div class="pos">+ 128 notes</div>
+        <div class="neg">− 3 files missing</div>
+        <div style="color:var(--fg-subtle)">4.2 MB used</div>
+      </div>
+      <div class="divider"></div>
+      <p class="note">Số dùng tabular; màu chỉ mang nghĩa giá trị, không trang trí.</p>
+    </div>
+    <div class="card card-hover">
+      <h3>Card hover</h3>
+      <p>Hover = lên một bậc surface và translateY(−4%), không tăng shadow.</p>
+    </div>
+    <div class="media">
+      <div class="scrim"></div>
+      <div class="cta"><span class="badge badge-neutral">Media card</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

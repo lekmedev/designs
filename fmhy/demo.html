@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Directory — design system demo</title>
+<style>
+  /* ---------- tokens (mirror of theme.css) ---------- */
+  :root{
+    --color-primary:#78b3e2; --color-primary-strong:#5d99da; --color-primary-soft:#a2cceb;
+    --color-ink:#0f172a; --color-secondary:#98989f; --color-tertiary:#c4b5fd;
+    --color-neutral:#1a1a1a; --color-surface-sunken:#171717; --color-surface-raised:#202127;
+    --color-tile-surface:#2b2e36; --color-important-surface:#2d2737;
+    --color-text-primary:#dfdfd6; --color-divider:#2e2e32; --color-border:#3c3f44;
+    --color-selection:#355697; --color-accent-cyan:#47caff;
+    --color-tip-surface:#0c2a20; --color-tip-ink:#b0ebc9;
+    --color-warning-surface:#403207; --color-warning-ink:#f9de88;
+    --color-danger-surface:#3f060a; --color-danger-ink:#f7c1bc;
+    --color-info-surface:#202e4b; --color-info-ink:#c8dff4;
+    --color-alt-button-surface:#484848; --color-alt-button-ink:#f0eeee;
+    --color-scrim:#000;
+    --radius-xs:2px; --radius-sm:4px; --radius-md:6px; --radius-lg:8px; --radius-xl:12px;
+    --radius-pill:20px; --radius-full:999px;
+    --nav-h:64px; --sidebar-w:272px; --content-w:688px; --toc-w:224px; --container:1376px;
+    --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"Menlo","Monaco","Consolas",monospace;
+  }
+  body.light{
+    --color-neutral:#f8fafc; --color-surface-sunken:#eef2f5; --color-surface-raised:#f6f6f7;
+    --color-tile-surface:#e7e8ec; --color-important-surface:#efe7fd;
+    --color-text-primary:#0f172a; --color-secondary:#334155; --color-divider:#e2e2e3;
+    --color-border:#c2c2c4; --color-primary:#5d99da; --color-primary-strong:#437ccb;
+    --color-primary-soft:#2f6fa8; --color-ink:#ffffff;
+    --color-tip-surface:#dcfce7; --color-tip-ink:#2d6a58;
+    --color-warning-surface:#fcefc3; --color-warning-ink:#9c701b;
+    --color-danger-surface:#fbe1e2; --color-danger-ink:#912239;
+    --color-info-surface:#e1eff9; --color-info-ink:#355697;
+    --color-alt-button-surface:#484848; --color-alt-button-ink:#f0eeee;
+    --color-tertiary:#7c3aed;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--color-neutral);color:var(--color-text-primary);
+    font-family:var(--font);font-size:16px;line-height:28px;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--color-selection);color:var(--color-text-primary)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 64px}
+
+  /* ---------- nav ---------- */
+  .nav{height:var(--nav-h);background:var(--color-surface-sunken);position:sticky;top:0;z-index:30}
+  .nav .wrap{display:flex;align-items:center;gap:24px;height:100%}
+  .brand{display:flex;align-items:center;gap:10px;height:100%;font-weight:600;font-size:16px}
+  .brand svg{width:22px;height:22px;color:var(--color-primary)}
+  .navlinks{display:flex;align-items:center;gap:4px;margin-left:8px}
+  .navlink{font-size:14px;font-weight:500;line-height:24px;color:var(--color-secondary);
+    padding:0 12px;height:64px;display:flex;align-items:center;gap:6px;transition:color .25s}
+  .navlink:hover{color:var(--color-text-primary)}
+  .navlink.on{color:var(--color-primary)}
+  .caret{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg) translateY(-2px);opacity:.7}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .search{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px 0 12px;
+    background:var(--color-surface-raised);border:1px solid transparent;border-radius:var(--radius-lg);
+    color:var(--color-secondary);font-size:14px;font-weight:500;transition:border-color .25s;cursor:pointer}
+  .search:hover{border-color:var(--color-border)}
+  .search svg{width:15px;height:15px;opacity:.8}
+  .keycap{font-size:11px;font-weight:600;line-height:16px;letter-spacing:.05em;
+    background:var(--color-tile-surface);color:var(--color-primary-soft);
+    border-radius:var(--radius-sm);padding:2px 6px;margin-left:14px}
+  .hamburger{display:none;width:40px;height:40px;align-items:center;justify-content:center;
+    background:transparent;border:0;border-radius:var(--radius-lg);color:var(--color-text-primary);cursor:pointer}
+  .hamburger svg{width:20px;height:20px}
+  .dots{width:26px;height:26px;border-radius:var(--radius-full);background:
+    conic-gradient(from 0deg,#78b3e2,#c4b5fd,#f27891,#fac114,#3ccd93,#78b3e2);
+    border:2px solid var(--color-surface-sunken);cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center;
+    padding:72px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--color-surface-raised);
+    color:var(--color-secondary);font-size:14px;font-weight:500;line-height:24px;
+    border-radius:var(--radius-lg);padding:4px 10px;margin-bottom:20px}
+  h1.display{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.4px;margin:0;
+    background:linear-gradient(120deg,var(--color-tertiary) 30%,#7bc5e4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;max-width:576px}
+  .tagline{font-size:24px;line-height:36px;font-weight:500;color:var(--color-secondary);
+    margin:12px 0 0;max-width:560px}
+  .actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--radius-pill);
+    font-size:14px;font-weight:600;line-height:24px;border:1px solid transparent;
+    transition:background-color .25s,border-color .25s;cursor:pointer}
+  .btn.primary{background:var(--color-primary);color:var(--color-ink);border-color:var(--color-primary)}
+  .btn.primary:hover{background:var(--color-primary-strong);border-color:var(--color-primary-strong)}
+  .btn.secondary{background:var(--color-alt-button-surface);color:var(--color-alt-button-ink)}
+  .btn.secondary:hover{background:#3d3d3d}
+  .hero-art{position:relative;height:340px;display:grid;place-items:center}
+  .glow{position:absolute;width:320px;height:320px;border-radius:var(--radius-full);
+    background:linear-gradient(-45deg,var(--color-tertiary) 50%,var(--color-accent-cyan) 50%);
+    filter:blur(44px);opacity:.55}
+  .play{position:relative;width:132px;height:132px;display:grid;place-items:center}
+  .play .tri{position:absolute;inset:0;background:var(--color-text-primary);
+    clip-path:polygon(14% 4%,96% 50%,14% 96%);opacity:.96}
+  .play .mark{position:relative;width:34px;height:34px;color:var(--color-neutral);margin-left:8px}
+
+  /* ---------- section label + card grid ---------- */
+  .section-label{text-align:center;font-size:20px;line-height:28px;font-weight:600;
+    color:var(--color-text-primary);margin:8px 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 24px}
+  .cell{padding:8px}
+  .card{display:block;background:var(--color-surface-raised);border:1px solid var(--color-surface-raised);
+    border-radius:var(--radius-xl);padding:24px;height:222px;transition:border-color .25s,background-color .25s}
+  .card:hover{border-color:var(--color-primary)}
+  .tile{width:48px;height:48px;border-radius:var(--radius-md);background:var(--color-tile-surface);
+    display:grid;place-items:center;margin-bottom:20px;color:var(--color-text-primary)}
+  .tile svg{width:24px;height:24px}
+  .card h2{font-size:16px;line-height:24px;font-weight:600;margin:0;display:flex;align-items:center;gap:6px}
+  .card p{font-size:14px;line-height:24px;font-weight:500;color:var(--color-secondary);margin:8px 0 0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .star{font-size:13px;color:#ffcc4d}
+
+  /* ---------- doc shell ---------- */
+  .doc{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--toc-w);
+    gap:0;margin-top:64px;border-top:1px solid var(--color-divider)}
+  .side{background:var(--color-surface-sunken);padding:32px 32px 64px 32px;
+    border-right:1px solid var(--color-divider)}
+  .group{font-size:14px;font-weight:600;line-height:24px;color:var(--color-text-primary);
+    padding:4px 0;margin-top:20px;display:flex;align-items:center;gap:8px}
+  .group:first-child{margin-top:0}
+  .sidelink{display:flex;align-items:center;height:32px;font-size:14px;font-weight:500;
+    color:var(--color-secondary);padding-left:14px;position:relative;transition:color .25s}
+  .sidelink:hover{color:var(--color-text-primary)}
+  .sidelink.on{color:var(--color-primary)}
+  .sidelink.on::before{content:"";position:absolute;left:0;top:6px;width:2px;height:20px;
+    border-radius:var(--radius-xs);background:var(--color-primary)}
+  .legend{margin-top:28px;padding-top:20px;border-top:1px solid var(--color-divider)}
+  .legend .title{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--color-secondary);margin-bottom:8px}
+  .legend .row{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;
+    line-height:24px;color:var(--color-secondary);margin-bottom:8px}
+  .toggles{margin-top:20px;display:grid;gap:10px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;
+    color:var(--color-secondary)}
+  .track{width:40px;height:22px;border-radius:var(--radius-full);background:var(--color-surface-raised);
+    border:1px solid var(--color-border);position:relative}
+  .track i{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:var(--radius-full);
+    background:var(--color-text-primary)}
+  .track.on{background:var(--color-primary);border-color:var(--color-primary)}
+  .track.on i{left:auto;right:0;background:var(--color-ink)}
+
+  .content{padding:40px 48px 0;max-width:calc(var(--content-w) + 96px)}
+  .content h1{font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.64px;
+    color:var(--color-primary);text-decoration:underline;text-underline-offset:6px;
+    text-decoration-thickness:1px;margin:0}
+  .lede{font-size:16px;line-height:28px;color:var(--color-secondary);margin:16px 0 0}
+  h2.sec{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.48px;
+    border-top:1px solid var(--color-divider);padding-top:24px;margin:48px 0 16px}
+  h3.sub{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px;margin:32px 0 0}
+  .callout{border-radius:var(--radius-lg);padding:16px;font-size:14px;line-height:24px;margin:16px 0}
+  .callout .t{font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .tip{background:var(--color-tip-surface);color:var(--color-tip-ink);border:1px solid #184633}
+  .warn{background:var(--color-warning-surface);color:var(--color-warning-ink);border:1px solid #7e6211}
+  .danger{background:var(--color-danger-surface);color:var(--color-danger-ink);border:1px solid #7c0f18}
+  .info{background:var(--color-info-surface);color:var(--color-info-ink);border:1px solid #3a69bb}
+  .imp{background:var(--color-important-surface);color:var(--color-tertiary)}
+  ul.rows{list-style:none;padding:0;margin:16px 0}
+  ul.rows li{font-size:16px;line-height:24px;margin-top:8px;color:var(--color-text-primary);
+    padding-left:24px;position:relative}
+  ul.rows li .g{position:absolute;left:0;top:0;width:24px;text-align:left;font-size:14px;
+    line-height:24px}
+  ul.rows li a.name{font-weight:700;color:var(--color-primary)}
+  ul.rows li a.name:hover{text-decoration:underline}
+  ul.rows .gloss{color:var(--color-secondary)}
+  .plat{display:inline-flex;align-items:center;gap:4px;vertical-align:-3.5px;color:var(--color-text-primary);opacity:.85}
+  .plat svg{width:19px;height:19px}
+  .plat.brand{color:var(--color-primary);opacity:1}
+  .sep{color:var(--color-secondary);opacity:.5;padding:0 2px}
+  .doc h1 + .meta{font-size:14px;font-weight:500;color:var(--color-secondary)}
+
+  .toc{padding:40px 0 0 16px;border-left:1px solid var(--color-divider);margin-left:24px}
+  .toc .title{font-size:14px;font-weight:600;line-height:32px;color:var(--color-text-primary)}
+  .toc a{display:block;font-size:14px;line-height:32px;font-weight:400;color:var(--color-secondary)}
+  .toc a.on{color:var(--color-primary)}
+  .toc .nested{padding-left:14px}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0}
+  .pager a{border:1px solid var(--color-border);border-radius:var(--radius-lg);
+    background:var(--color-surface-sunken);padding:11px 16px 13px;font-size:14px;font-weight:500}
+  .pager .k{display:block;color:var(--color-secondary);font-size:14px;line-height:24px}
+  .pager .v{color:var(--color-text-primary)}
+  .pager a.next{text-align:right}
+  .feedback{margin-top:24px;display:flex;align-items:center;gap:16px;background:var(--color-surface-sunken);
+    border:1px solid var(--color-divider);border-radius:var(--radius-xl);padding:16px}
+  .feedback .who{width:40px;height:40px;border-radius:var(--radius-full);background:var(--color-tile-surface);
+    display:grid;place-items:center;color:var(--color-primary)}
+
+  /* ---------- token strip + type ramp ---------- */
+  .strip{margin-top:80px;border-top:1px solid var(--color-divider);padding:48px 0 24px}
+  .strip h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.48px;margin:0 0 24px}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .sw{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--color-divider)}
+  .sw .chip{height:56px}
+  .sw .n{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--color-secondary);padding:6px 8px;background:var(--color-surface-sunken)}
+  .ramp{display:grid;gap:14px;margin-top:32px}
+  .ramp .r{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:16px}
+  .ramp .k{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--color-secondary)}
+  .footer{margin-top:64px;background:var(--color-surface-sunken);padding:32px 0;font-size:14px;
+    font-weight:500;color:var(--color-secondary)}
+  .footer .wrap{display:flex;justify-content:space-between;gap:24px}
+  .footer a{color:var(--color-text-primary)}
+
+  @media (max-width:1100px){
+    .hamburger{display:inline-flex}
+    .wrap{padding:0 32px}
+    .doc{grid-template-columns:minmax(0,1fr)}
+    .side,.toc{display:none}
+    .content{padding:32px 32px 0;max-width:none}
+    .grid{grid-template-columns:repeat(2,1fr);padding:0 16px}
+    .hero{grid-template-columns:minmax(0,1fr);padding:48px 0 32px}
+    .hero-art{height:220px}
+    .glow{width:220px;height:220px}
+    .play{width:92px;height:92px}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .navlinks,.search{display:none}
+    h1.display{font-size:40px;line-height:46px}
+    .tagline{font-size:20px;line-height:30px}
+    .grid{grid-template-columns:1fr;padding:0 12px}
+    .card{height:auto}
+    .content{padding:24px 20px 0}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .ramp .r{grid-template-columns:1fr;gap:2px}
+    .footer .wrap{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2.6 21 8v8l-9 5.4L3 16V8z"/><circle cx="12" cy="12" r="2.6"/>
+      </svg>
+      swarm index
+    </a>
+    <div class="navlinks">
+      <a class="navlink" href="#">📚 Beginners Guide</a>
+      <a class="navlink" href="#">📑 Changelog</a>
+      <a class="navlink on" href="#">🛠️ Tools <i class="caret"></i></a>
+      <a class="navlink" href="#">➕ More <i class="caret"></i></a>
+    </div>
+    <div class="nav-right">
+      <button class="hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        Search <span class="keycap">⌘ K</span>
+      </button>
+      <button class="dots" id="mode" title="Toggle light / dark"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">🎃 Index updated weekly</span>
+      <h1 class="display">swarm index</h1>
+      <p class="tagline">A curated collection of free stuff on the internet.</p>
+      <div class="actions">
+        <a class="btn primary" href="#">See Beginners Guide</a>
+        <a class="btn secondary" href="#">Posts</a>
+        <a class="btn secondary" href="#">Contribute</a>
+        <a class="btn secondary" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="glow"></div>
+      <div class="play">
+        <div class="tri"></div>
+        <svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6 21 8v8l-9 5.4L3 16V8z"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <p class="section-label">Or browse these pages ✨</p>
+  <div class="grid">
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V6z"/></svg></div>
+      <h2>Adblocking / Privacy</h2>
+      <p>Learn how to block ads, trackers and other nasty things.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div>
+      <h2>Artificial Intelligence</h2>
+      <p>Explore the world of AI and machine learning.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div>
+      <h2>Streaming</h2>
+      <p>Stream, download, torrent and binge all your favourite movies and shows!</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+      <h2>Listening</h2>
+      <p>Stream, download and torrent songs, podcasts and more!</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.4l-.7 3.3A2.8 2.8 0 0 1 15 17.4L14 16h-4l-1 1.4a2.8 2.8 0 0 1-5.2-.7l-.7-3.3A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8.6 11v2.6M7.3 12.3h2.6M15 12.2h.01M17 13.6h.01"/></svg></div>
+      <h2>Gaming <span class="star">★</span></h2>
+      <p>Download and play all your favourite games or emulate some old but gold ones!</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8"/></svg></div>
+      <h2>Reading</h2>
+      <p>Books, manga, comics and literature of every kind.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <h2>Downloading</h2>
+      <p>Software, movies, shows, music and games — all of it.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 4h4M14 4h4"/><path d="M12 17v4"/></svg></div>
+      <h2>Torrenting</h2>
+      <p>Download your favourite media using the BitTorrent protocol.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9 12 4l9 5-9 5z"/><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"/></svg></div>
+      <h2>Educational</h2>
+      <p>Educational content for all ages.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 19h2"/></svg></div>
+      <h2>Android / iOS</h2>
+      <p>All forms of content for Android and iOS.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 2.5 2.5L7 14M12 15h5"/></svg></div>
+      <h2>Linux / macOS</h2>
+      <p>The $HOME of Linux and macOS.</p></a></div>
+
+    <div class="cell"><a class="card" href="#">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h8M8 6v12M14 12h6M17 12v6"/></svg></div>
+      <h2>Non-English</h2>
+      <p>Content in languages other than English.</p></a></div>
+  </div>
+</div>
+
+<!-- ---------- doc shell ---------- -->
+<div class="doc">
+  <aside class="side">
+    <div class="group">📺 Movies / TV / Anime</div>
+    <a class="sidelink" href="#">Streaming Sites</a>
+    <a class="sidelink" href="#">Live TV</a>
+    <a class="sidelink" href="#">Anime Streaming</a>
+    <a class="sidelink" href="#">Download Sites</a>
+    <div class="group">📚 Beginners Guide</div>
+    <a class="sidelink" href="#">Getting Started</a>
+    <a class="sidelink" href="#">Browser Setup</a>
+    <div class="group">🛠️ Tools</div>
+    <a class="sidelink on" href="#">System Tools</a>
+    <a class="sidelink" href="#">File Tools</a>
+    <a class="sidelink" href="#">Internet Tools</a>
+
+    <div class="legend">
+      <div class="title">Storage Emoji Legend</div>
+      <div class="row">🌐 Indexes</div>
+      <div class="row">🔁 Section Links</div>
+      <div class="row">⭐ Recommendations</div>
+    </div>
+    <div class="toggles">
+      <div class="toggle">Toggle Starred <span class="track on"><i></i></span></div>
+      <div class="toggle">Toggle Indexes <span class="track"><i></i></span></div>
+    </div>
+  </aside>
+
+  <article class="content">
+    <h1>Movies / TV / Anime</h1>
+    <p class="lede">Stream videos, download videos, torrent videos.</p>
+
+    <div class="callout tip">
+      <div class="t">✅ Tip</div>
+      Our streaming sections are sorted by quality first, then by catalogue size. If a site is
+      down, check the mirrors list before reporting it.
+    </div>
+
+    <h2 class="sec" id="streaming">Streaming Sites</h2>
+    <p class="lede">Free movie and TV streaming, no account required for most of them.</p>
+
+    <h3 class="sub" id="apps">Streaming Apps</h3>
+    <ul class="rows">
+      <li class="index"><span class="g">🌐</span> <a class="name" href="#">/streaming/</a> <span class="gloss">or</span>
+        <a class="name" href="#">Wiki Comparisons</a> <span class="gloss">- Streaming service comparisons</span></li>
+      <li><span class="g">🔁</span> <a class="name" href="#">Section Links</a></li>
+      <li class="starred"><span class="g">⭐</span> <a class="name" href="#">Limusic</a> <span class="gloss">- YouTube Music client</span>
+        <span class="sep">/</span>
+        <span class="plat" title="Windows"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>
+        <span class="plat" title="macOS"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.7-3.1.7-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.5 2.2 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.1-.8-2.1-3.5ZM14.4 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z"/></svg></span>
+        <span class="sep">/</span>
+        <a href="#" class="plat brand" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.7-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+      </li>
+      <li><span class="g">🔁</span> <a class="name" href="#">Sonora</a> <span class="gloss">- YouTube Music client</span>
+        <span class="sep">/</span>
+        <a href="#" class="plat brand" title="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5.5A15 15 0 0 0 15.4 4l-.3.7a11 11 0 0 1 3.2 1.6 13 13 0 0 0-11.6 0A11 11 0 0 1 9.9 4.7L9.6 4A15 15 0 0 0 6 5.5C3.4 9.4 2.8 13.2 3.1 17a15 15 0 0 0 4.6 2.3l.9-1.5a10 10 0 0 1-1.6-.8l.4-.3a10.7 10.7 0 0 0 9.2 0l.4.3a10 10 0 0 1-1.6.8l.9 1.5A15 15 0 0 0 20.9 17c.4-4.4-.6-8.2-1.9-11.5ZM9.4 14.6c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm5.2 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg></a>
+      </li>
+      <li><span class="g"></span><a class="name" href="#">FStream</a> <span class="gloss">- Movies and TV, Chromecast support</span>
+        <span class="sep">/</span>
+        <span class="plat" title="Linux"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-2.2 0-3.4 1.8-3.3 4 .1 1.6-.2 2.4-1 3.7-.9 1.5-1.9 2.9-1.9 4.5 0 1.3.6 2.4 1.7 3.1-.4.6-.6 1.2-.6 1.7 0 .8.7 1.2 1.6 1.2.9 0 1.6-.4 2.3-.7.4.1.8.1 1.2.1s.8 0 1.2-.1c.7.3 1.4.7 2.3.7.9 0 1.6-.4 1.6-1.2 0-.5-.2-1.1-.6-1.7 1.1-.7 1.7-1.8 1.7-3.1 0-1.6-1-3-1.9-4.5-.8-1.3-1.1-2.1-1-3.7C15.4 4.8 14.2 3 12 3Zm-1.4 4.1c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1Zm2.8 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1ZM12 10.4c.8 0 1.5.4 1.5.9s-.7.8-1.5.8-1.5-.3-1.5-.8.7-.9 1.5-.9Z"/></svg></span>
+      </li>
+    </ul>
+
+    <h2 class="sec" id="download">Download Sites</h2>
+    <div class="callout warn">
+      <div class="t">⚠️ Warning</div>
+      Use an adblocker and never install a "codec pack" from a download site.
+    </div>
+    <div class="callout info">
+      <div class="t">ℹ️ Note</div>
+      Sections marked ⭐ are checked every month; the rest are checked quarterly.
+    </div>
+    <div class="callout danger">
+      <div class="t">🛑 Danger</div>
+      Never enter payment details on a streaming mirror.
+    </div>
+    <div class="callout imp">
+      <div class="t">💜 Important</div>
+      The index is community-maintained. A missing entry is a bug, not a policy.
+    </div>
+
+    <div class="pager">
+      <a href="#"><span class="k">Previous</span><span class="v">Live TV</span></a>
+      <a class="next" href="#"><span class="k">Next</span><span class="v">Anime Streaming</span></a>
+    </div>
+
+    <div class="feedback">
+      <div class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:20px;height:20px"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+      <div>
+        <div style="font-weight:600;font-size:14px">Something wrong with this page?</div>
+        <div style="font-size:14px;font-weight:500;color:var(--color-secondary)">Tell us and we will fix it within a week.</div>
+      </div>
+      <a class="btn secondary" style="margin-left:auto" href="#">Send feedback</a>
+    </div>
+  </article>
+
+  <aside class="toc">
+    <div class="title">On this page</div>
+    <a class="on" href="#streaming">Streaming Sites</a>
+    <a class="nested" href="#apps">Streaming Apps</a>
+    <a class="nested" href="#download">Download Sites</a>
+  </aside>
+</div>
+
+<div class="wrap">
+  <section class="strip">
+    <h2>Tokens</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#78b3e2"></div><div class="n">primary</div></div>
+      <div class="sw"><div class="chip" style="background:#5d99da"></div><div class="n">primary-strong</div></div>
+      <div class="sw"><div class="chip" style="background:#a2cceb"></div><div class="n">primary-soft</div></div>
+      <div class="sw"><div class="chip" style="background:#c4b5fd"></div><div class="n">tertiary</div></div>
+      <div class="sw"><div class="chip" style="background:#1a1a1a"></div><div class="n">neutral</div></div>
+      <div class="sw"><div class="chip" style="background:#171717"></div><div class="n">sunken</div></div>
+      <div class="sw"><div class="chip" style="background:#202127"></div><div class="n">raised</div></div>
+      <div class="sw"><div class="chip" style="background:#2b2e36"></div><div class="n">tile</div></div>
+      <div class="sw"><div class="chip" style="background:#dfdfd6"></div><div class="n">text</div></div>
+      <div class="sw"><div class="chip" style="background:#98989f"></div><div class="n">secondary</div></div>
+      <div class="sw"><div class="chip" style="background:#2e2e32"></div><div class="n">divider</div></div>
+      <div class="sw"><div class="chip" style="background:#47caff"></div><div class="n">cyan</div></div>
+    </div>
+
+    <div class="ramp">
+      <div class="r"><div class="k">display 56/64</div><div style="font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.4px">swarm index</div></div>
+      <div class="r"><div class="k">h1 32/40</div><div style="font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.64px;color:var(--color-primary);text-decoration:underline;text-underline-offset:6px">Movies / TV / Anime</div></div>
+      <div class="r"><div class="k">h2 24/32</div><div style="font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.48px">Streaming Sites</div></div>
+      <div class="r"><div class="k">h3 20/28</div><div style="font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.2px">Streaming Apps</div></div>
+      <div class="r"><div class="k">body 16/28</div><div style="font-size:16px;line-height:28px;color:var(--color-secondary)">Free movie and TV streaming, no account required for most of them.</div></div>
+      <div class="r"><div class="k">list 16/24</div><div style="font-size:16px;line-height:24px">⭐ <b>Limusic</b> <span style="color:var(--color-secondary)">- YouTube Music client</span></div></div>
+      <div class="r"><div class="k">label 14/24</div><div style="font-size:14px;line-height:24px;font-weight:500;color:var(--color-secondary)">System Tools</div></div>
+      <div class="r"><div class="k">micro 11/16</div><div style="font-size:11px;line-height:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--color-secondary)">Storage Emoji Legend</div></div>
+      <div class="r"><div class="k">code 14/24</div><div style="font-family:var(--mono);font-size:14px;line-height:24px;color:var(--color-primary);background:var(--color-tile-surface);border-radius:4px;padding:3px 6px;display:inline-block">fmhy.net/video</div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Made with ❤ (rev: 713f23e1)</span>
+    <span>© 2026 · This site does not host any files.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mode').addEventListener('click', () => {
+    document.body.classList.toggle('light');
+  });
+  if (location.hash === '#light') document.body.classList.add('light');
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "theme": {
+    "extend": {
+      "colors": {
+        "ink": "#000000",
+        "surface": "#141414",
+        "surface-raised": "#1c1c1c",
+        "surface-hover": "#242424",
+        "surface-sunken": "#0e101a",
+        "primary": "#fcee0a",
+        "accent": "#fcee0a",
+        "accent-hover": "#fff33b",
+        "accent-pressed": "#d8cc00",
+        "accent-ink": "#000000",
+        "text": "#ffffff",
+        "text-secondary": "#c9c9c9",
+        "text-muted": "#9ca3af",
+        "text-disabled": "#8a8a8a",
+        "text-on-accent": "#000000",
+        "border": "#ffffff1a",
+        "border-strong": "#ffffff38",
+        "border-accent": "#fcee0a",
+        "scrim": "#000000b3",
+        "scrim-soft": "#00000080",
+        "danger": "#f47067",
+        "success": "#8ddb8c",
+        "info": "#66a3ff",
+        "warning": "#efb96c"
+      },
+      "fontFamily": {
+        "display": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "h1": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "h2": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "h3": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "h4": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "h5": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "body-lg": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "body-md": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "body-sm": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "meta": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ],
+        "label-caps": [
+          "SuisseIntl, Montserrat, Segoe UI, Roboto, Ubuntu, Helvetica, Arial, sans-serif"
+        ]
+      },
+      "fontSize": {
+        "display": [
+          "3.5rem",
+          {
+            "letterSpacing": "-0.025em",
+            "fontWeight": "700"
+          }
+        ],
+        "h1": [
+          "2.5rem",
+          {
+            "letterSpacing": "-0.025em",
+            "fontWeight": "700"
+          }
+        ],
+        "h2": [
+          "2rem",
+          {
+            "letterSpacing": "-0.02em",
+            "fontWeight": "700"
+          }
+        ],
+        "h3": [
+          "1.5rem",
+          {
+            "letterSpacing": "-0.02em",
+            "fontWeight": "700"
+          }
+        ],
+        "h4": [
+          "1.25rem",
+          {
+            "letterSpacing": "-0.01em",
+            "fontWeight": "700"
+          }
+        ],
+        "h5": [
+          "1rem",
+          {
+            "fontWeight": "500"
+          }
+        ],
+        "body-lg": [
+          "1.125rem",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "body-md": [
+          "1rem",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "body-sm": [
+          "0.875rem",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "meta": [
+          "0.75rem",
+          {
+            "fontWeight": "400"
+          }
+        ],
+        "label-caps": [
+          "0.75rem",
+          {
+            "letterSpacing": "0.1em",
+            "fontWeight": "500"
+          }
+        ]
+      },
+      "borderRadius": {
+        "none": "0px",
+        "xs": "3px",
+        "sm": "4px",
+        "md": "6px",
+        "lg": "8px",
+        "xl": "12px",
+        "card": "8px",
+        "pill": "9999px",
+        "rail": "0px"
+      },
+      "spacing": {
+        "xxs": "4px",
+        "xs": "8px",
+        "sm": "12px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "xxl": "40px",
+        "section": "56px",
+        "gutter": "24px",
+        "rail-width": "56px",
+        "header-height": "64px"
+      }
+    }
+  }
+}

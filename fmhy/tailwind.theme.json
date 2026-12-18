@@ -1,0 +1,193 @@
+{
+  "theme": {
+    "extend": {
+      "colors": {
+        "primary": "#78b3e2",
+        "primary-strong": "#5d99da",
+        "primary-soft": "#a2cceb",
+        "ink": "#0f172a",
+        "secondary": "#98989f",
+        "tertiary": "#c4b5fd",
+        "neutral": "#1a1a1a",
+        "surface-sunken": "#171717",
+        "surface-raised": "#202127",
+        "tile-surface": "#2b2e36",
+        "important-surface": "#2d2737",
+        "text-primary": "#dfdfd6",
+        "divider": "#2e2e32",
+        "border": "#3c3f44",
+        "selection": "#355697",
+        "accent-cyan": "#47caff",
+        "tip-surface": "#0c2a20",
+        "tip-ink": "#b0ebc9",
+        "warning-surface": "#403207",
+        "warning-ink": "#f9de88",
+        "danger-surface": "#3f060a",
+        "danger-ink": "#f7c1bc",
+        "info-surface": "#202e4b",
+        "info-ink": "#c8dff4",
+        "alt-button-surface": "#484848",
+        "alt-button-ink": "#f0eeee",
+        "scrim": "#000000"
+      },
+      "fontFamily": {
+        "display": [
+          "Inter"
+        ],
+        "h1": [
+          "Inter"
+        ],
+        "h2": [
+          "Inter"
+        ],
+        "h3": [
+          "Inter"
+        ],
+        "body": [
+          "Inter"
+        ],
+        "list": [
+          "Inter"
+        ],
+        "link-name": [
+          "Inter"
+        ],
+        "body-sm": [
+          "Inter"
+        ],
+        "label": [
+          "Inter"
+        ],
+        "label-strong": [
+          "Inter"
+        ],
+        "micro": [
+          "Inter"
+        ],
+        "nav": [
+          "Inter"
+        ],
+        "code": [
+          "ui-monospace"
+        ]
+      },
+      "fontSize": {
+        "display": [
+          "56px",
+          {
+            "lineHeight": "64px",
+            "letterSpacing": "-0.4px",
+            "fontWeight": "700"
+          }
+        ],
+        "h1": [
+          "32px",
+          {
+            "lineHeight": "40px",
+            "letterSpacing": "-0.64px",
+            "fontWeight": "600"
+          }
+        ],
+        "h2": [
+          "24px",
+          {
+            "lineHeight": "32px",
+            "letterSpacing": "-0.48px",
+            "fontWeight": "600"
+          }
+        ],
+        "h3": [
+          "20px",
+          {
+            "lineHeight": "28px",
+            "letterSpacing": "-0.2px",
+            "fontWeight": "600"
+          }
+        ],
+        "body": [
+          "16px",
+          {
+            "lineHeight": "28px",
+            "fontWeight": "400"
+          }
+        ],
+        "list": [
+          "16px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "400"
+          }
+        ],
+        "link-name": [
+          "16px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "body-sm": [
+          "14px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "500"
+          }
+        ],
+        "label": [
+          "14px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "500"
+          }
+        ],
+        "label-strong": [
+          "14px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "600"
+          }
+        ],
+        "micro": [
+          "11px",
+          {
+            "lineHeight": "16px",
+            "letterSpacing": "0.05em",
+            "fontWeight": "600"
+          }
+        ],
+        "nav": [
+          "14px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "500"
+          }
+        ],
+        "code": [
+          "14px",
+          {
+            "lineHeight": "24px",
+            "fontWeight": "400"
+          }
+        ]
+      },
+      "borderRadius": {
+        "xs": "2px",
+        "sm": "4px",
+        "md": "6px",
+        "lg": "8px",
+        "xl": "12px",
+        "pill": "20px",
+        "full": "999px"
+      },
+      "spacing": {
+        "xxs": "4px",
+        "xs": "8px",
+        "sm": "12px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "xxl": "48px",
+        "xxxl": "64px"
+      }
+    }
+  }
+}
